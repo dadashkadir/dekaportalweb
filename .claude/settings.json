@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ' *)",
+      "Bash(cp /c/dekaportalweb/backend/logo.png /c/dekaportalweb/frontend/public/logo.png)",
+      "Bash(cp /c/dekaportalweb/backend/logo.png /c/dekaportalweb/frontend/public/favicon.ico)",
+      "Bash(cp /c/dekaportalweb/frontend/logo.png /c/dekaportalweb/frontend/public/logo.png)",
+      "Bash(cp /c/dekaportalweb/frontend/logo.png /c/dekaportalweb/frontend/public/favicon.ico)",
+      "Bash(node -c routes/sozlesme.js)",
+      "Bash(node -c routes/satissozlesme.js)",
+      "Bash(node -c routes/projesatis.js)",
+      "Bash(node -c routes/projeler.js)",
+      "Bash(node -c routes/sunumlar.js)",
+      "Bash(node -e \"require\\('./server'\\)\")",
+      "Bash(curl -s http://localhost:5000/api/health)",
+      "Bash(curl -s http://localhost:8004/api/health)",
+      "Bash(npm run *)"
+    ]
+  }
+}

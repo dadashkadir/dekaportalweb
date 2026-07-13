@@ -1,0 +1,7 @@
+node_modules/
+.env
+logs/*.log
+uploads/sozlesmeler/*
+uploads/sunumlar/*
+!uploads/sozlesmeler/.gitkeep
+!uploads/sunumlar/.gitkeep

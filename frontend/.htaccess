@@ -1,0 +1,15 @@
+Options -MultiViews
+RewriteEngine On
+
+# API proxy - backend'e yönlendir
+RewriteCond %{REQUEST_URI} ^/api/ [NC]
+RewriteRule ^(.*)$ http://93.187.202.243:8004/$1 [P,L]
+
+# Uploads proxy (resimler backend'den sunulur)
+RewriteCond %{REQUEST_URI} ^/uploads/ [NC]
+RewriteRule ^(.*)$ http://93.187.202.243:8004/$1 [P,L]
+
+# Diğer React rotaları - index.html'e yönlendir
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [QSA,L]

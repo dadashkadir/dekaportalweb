@@ -1,0 +1,30 @@
+NGINX SUNUCU AYARI - BÜYÜK DOSYA YÜKLEMESİ İÇİN
+
+Sunucunuzda /etc/nginx/sites-available/default (veya ilgili site conf dosyası) içine
+server {} bloğunun içine aşağıdaki satırı ekleyin:
+
+    client_max_body_size 700M;
+
+Örnek:
+--------------------------
+server {
+    listen 80;
+    server_name dekaportalweb.dekalife.com;
+
+    client_max_body_size 700M;   # <-- BU SATIRI EKLEYİN
+
+    location /api/ {
+        proxy_pass http://localhost:8004;
+        proxy_read_timeout 600s;
+        proxy_send_timeout 600s;
+        proxy_request_buffering off;
+    }
+    ...
+}
+--------------------------
+
+Ardından nginx'i yeniden başlatın:
+    sudo nginx -t          (config kontrolü)
+    sudo systemctl reload nginx
+
+NOT: Mevcut ayar varsayılan olarak 1MB'dır. 532MB'lık dosya için en az 600M yapın.

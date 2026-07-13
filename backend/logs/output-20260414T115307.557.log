@@ -1,0 +1,2 @@
+DekaPortal API sunucusu port 8004 üzerinde çalışıyor.
+Health check: http://localhost:8004/api/health
